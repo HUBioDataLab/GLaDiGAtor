@@ -1,0 +1,81 @@
+{
+ "graph": "GLaDiGAtor_graph4.pt",
+ "models": [
+  {
+   "file": "GLaDiGAtor_GATv2_s0.pt",
+   "variant": "GATv2",
+   "seed": 0,
+   "sha256": "927c9a82f504c075dedaa8ed44634c8e7dc56c5c46cfa91a16e6dbad5f20c45e",
+   "size_mb": 30.9,
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_GATv2_s0.pt?download=1"
+  },
+  {
+   "file": "GLaDiGAtor_GATv2_s1.pt",
+   "variant": "GATv2",
+   "seed": 1,
+   "sha256": "cd68b7f3c61950327f6ef7ff50333ea5d482669a978c10bb6f84c6f49fe836e0",
+   "size_mb": 30.9,
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_GATv2_s1.pt?download=1"
+  },
+  {
+   "file": "GLaDiGAtor_GCN_s0.pt",
+   "variant": "GCN",
+   "seed": 0,
+   "sha256": "4b27de5a7fc4578f22e42f8b8c005d1d7742da1411e6432c742258ab94e4b3e5",
+   "size_mb": 28.6,
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_GCN_s0.pt?download=1"
+  },
+  {
+   "file": "GLaDiGAtor_GCN_s1.pt",
+   "variant": "GCN",
+   "seed": 1,
+   "sha256": "fcef819173d2dbb9cf809c82c0a4ff5431080b21d0ded5ddfff6e6d0b1ed16b3",
+   "size_mb": 28.6,
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_GCN_s1.pt?download=1"
+  },
+  {
+   "file": "GLaDiGAtor_SRGA_s0.pt",
+   "variant": "SRGA",
+   "seed": 0,
+   "sha256": "0e63aa48e3e92886dba8d1155de462b2ae123238afbc33c4343c6b0cfb96a664",
+   "size_mb": 34.1,
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_SRGA_s0.pt?download=1"
+  },
+  {
+   "file": "GLaDiGAtor_SRGA_s1.pt",
+   "variant": "SRGA",
+   "seed": 1,
+   "sha256": "b3ca3c07d3c1b03b9625af085a9645f6f6182a9e1d536b7fde5a671dd8bdfd07",
+   "size_mb": 34.1,
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_SRGA_s1.pt?download=1"
+  },
+  {
+   "file": "GLaDiGAtor_SRMA_s0.pt",
+   "variant": "SRMA",
+   "seed": 0,
+   "sha256": "60402bde7769693d719b906ec8da77a85dcbb16206cb56d8af72537132d1b0ac",
+   "size_mb": 31.7,
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_SRMA_s0.pt?download=1"
+  },
+  {
+   "file": "GLaDiGAtor_SRMA_s1.pt",
+   "variant": "SRMA",
+   "seed": 1,
+   "sha256": "b76aefdbd1862f796d84afd0aeeb83a62f7cd926e066c9457dec4d2fafbe35af",
+   "size_mb": 31.7,
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_SRMA_s1.pt?download=1"
+  }
+ ],
+ "data": [
+  {
+   "path": "graphs/GLaDiGAtor_graph4.pt",
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_graph4.pt?download=1",
+   "sha256": "213f1a24158511316228e68bef9463f2b1fc2437d75bff65107d6d14f327b09e",
+   "size_mb": 570.7
+  }
+ ],
+ "format": "gladigator-weights-v1",
+ "note": "Ensemble = mean probability of all 8 packages (4 variants x 2 seeds), trained on Graph 4 with a 90/5/5 random split.",
+ "zenodo_record": "https://zenodo.org/records/25097015",
+ "doi": "10.5281/zenodo.25097015"
+}

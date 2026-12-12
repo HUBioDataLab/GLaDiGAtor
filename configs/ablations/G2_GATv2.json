@@ -1,0 +1,196 @@
+[
+ {
+  "name": "full",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G2.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4
+  }
+ },
+ {
+  "name": "minus_ProtT5",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G2.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4,
+   "ablate_features": "prott5",
+   "feature_ablation_mode": "random"
+  }
+ },
+ {
+  "name": "minus_BioBERT",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G2.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4,
+   "ablate_features": "biobert",
+   "feature_ablation_mode": "random"
+  }
+ },
+ {
+  "name": "minus_both_LM_features",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G2.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4,
+   "ablate_features": "both",
+   "feature_ablation_mode": "random"
+  }
+ },
+ {
+  "name": "minus_PPI",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G2.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4,
+   "ablate_relations": [
+    "GG"
+   ]
+  }
+ },
+ {
+  "name": "minus_ontology_DD",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "none",
+   "onto_dd_path": "data/ontology/onto_dd_G2.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4
+  }
+ },
+ {
+  "name": "minus_PPI_and_ontology_DD",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "none",
+   "onto_dd_path": "data/ontology/onto_dd_G2.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4,
+   "ablate_relations": [
+    "GG"
+   ]
+  }
+ },
+ {
+  "name": "minus_cold_start_simulation",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.0,
+   "cold_sim_disease": 0.0,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G2.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4
+  }
+ },
+ {
+  "name": "minus_semantic_score_term",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "struct",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G2.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4
+  }
+ },
+ {
+  "name": "ontology_DD_permuted",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G2.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4,
+   "onto_dd_permute": true,
+   "onto_dd_max_sim": 0.999
+  }
+ }
+]

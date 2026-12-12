@@ -1,0 +1,57 @@
+[
+ {
+  "name": "SkipGNN_published_decoder",
+  "overrides": {
+   "arch": "sota",
+   "eval_every": 5,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G5.tsv.gz",
+   "baseline": "skipgnn",
+   "baseline_input": "node2vec",
+   "baseline_decoder": "published",
+   "weight_decay": 0.0005,
+   "lr": 0.0005
+  }
+ },
+ {
+  "name": "SkipGNN",
+  "overrides": {
+   "arch": "sota",
+   "eval_every": 5,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G5.tsv.gz",
+   "baseline": "skipgnn",
+   "baseline_input": "node2vec",
+   "baseline_decoder": "relu",
+   "weight_decay": 0.0005,
+   "lr": 0.0005
+  }
+ },
+ {
+  "name": "HOGCN",
+  "overrides": {
+   "arch": "sota",
+   "eval_every": 5,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G5.tsv.gz",
+   "baseline": "hogcn",
+   "baseline_input": "node2vec",
+   "weight_decay": 0.0,
+   "lr": 0.0005
+  }
+ },
+ {
+  "name": "ResMGCN_published_decoder",
+  "overrides": {
+   "arch": "sota",
+   "eval_every": 5,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G5.tsv.gz",
+   "baseline": "resmgcn",
+   "baseline_input": "onehot",
+   "baseline_decoder": "published",
+   "weight_decay": 0.0005,
+   "lr": 0.0005
+  }
+ }
+]

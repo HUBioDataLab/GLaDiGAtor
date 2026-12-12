@@ -1,0 +1,92 @@
+[
+ {
+  "name": "GCN",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G4.tsv.gz",
+   "temporal_years_gd": "data/temporal/gd_years.tsv",
+   "temporal_years_gg": "data/temporal/gg_years.tsv",
+   "temporal_train_end": 2014,
+   "temporal_val_end": 2016,
+   "save_scores": true
+  }
+ },
+ {
+  "name": "GATv2",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G4.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4,
+   "temporal_years_gd": "data/temporal/gd_years.tsv",
+   "temporal_years_gg": "data/temporal/gg_years.tsv",
+   "temporal_train_end": 2014,
+   "temporal_val_end": 2016,
+   "save_scores": true
+  }
+ },
+ {
+  "name": "SRMA",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G4.tsv.gz",
+   "v3_layer": "srma",
+   "v3_heads": 4,
+   "temporal_years_gd": "data/temporal/gd_years.tsv",
+   "temporal_years_gg": "data/temporal/gg_years.tsv",
+   "temporal_train_end": 2014,
+   "temporal_val_end": 2016,
+   "save_scores": true
+  }
+ },
+ {
+  "name": "SRGA",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G4.tsv.gz",
+   "v3_layer": "srga",
+   "v3_heads": 4,
+   "temporal_years_gd": "data/temporal/gd_years.tsv",
+   "temporal_years_gg": "data/temporal/gg_years.tsv",
+   "temporal_train_end": 2014,
+   "temporal_val_end": 2016,
+   "save_scores": true
+  }
+ }
+]

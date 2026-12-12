@@ -1,0 +1,84 @@
+[
+ {
+  "name": "GraphFree",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "sem",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false
+  }
+ },
+ {
+  "name": "GCN",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G3.tsv.gz"
+  }
+ },
+ {
+  "name": "GATv2",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G3.tsv.gz",
+   "v3_layer": "gat",
+   "v3_heads": 4
+  }
+ },
+ {
+  "name": "SRMA",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G3.tsv.gz",
+   "v3_layer": "srma",
+   "v3_heads": 4
+  }
+ },
+ {
+  "name": "SRGA",
+  "overrides": {
+   "arch": "v3",
+   "eval_every": 5,
+   "out_dim": 128,
+   "decoder": "mlp",
+   "v3_fusion": "residual",
+   "v3_align_weight": 0.0,
+   "v3_neighbor_attention": false,
+   "cold_sim_gene": 0.3,
+   "cold_sim_disease": 0.3,
+   "dd_mode": "ontology",
+   "onto_dd_path": "data/ontology/onto_dd_G3.tsv.gz",
+   "v3_layer": "srga",
+   "v3_heads": 4
+  }
+ }
+]

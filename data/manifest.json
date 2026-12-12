@@ -1,0 +1,110 @@
+{
+ "description": "Inputs of all GLaDiGAtor experiments",
+ "files": [
+  {
+   "path": "graphs/GLaDiGAtor_graph1.pt",
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_graph1.pt?download=1",
+   "sha256": "2029d10e7e89f22e6f6ac1f917ba6d9547b045ab2a6f86bcf523f1449b98a296",
+   "size_mb": 22.9
+  },
+  {
+   "path": "graphs/GLaDiGAtor_graph2.pt",
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_graph2.pt?download=1",
+   "sha256": "8e27e657b30c81ae870195d873c9b5ab70c3042d3e704e62fd7199f51000824d",
+   "size_mb": 151.9
+  },
+  {
+   "path": "graphs/GLaDiGAtor_graph3.pt",
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_graph3.pt?download=1",
+   "sha256": "b3495d78a5acf94f2fd4898978606d03c6a67fdd9cca3d301fc578a174997db6",
+   "size_mb": 551.7
+  },
+  {
+   "path": "graphs/GLaDiGAtor_graph4.pt",
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_graph4.pt?download=1",
+   "sha256": "213f1a24158511316228e68bef9463f2b1fc2437d75bff65107d6d14f327b09e",
+   "size_mb": 570.7
+  },
+  {
+   "path": "graphs/GLaDiGAtor_graph5.pt",
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_graph5.pt?download=1",
+   "sha256": "470f8dd225043b0afa63f3fed0fa5014e9b55bcd0d5601816f0d300f7b8e91ee",
+   "size_mb": 295.8
+  },
+  {
+   "path": "graphs/GLaDiGAtor_graph6.pt",
+   "url": "https://zenodo.org/records/25097015/files/GLaDiGAtor_graph6.pt?download=1",
+   "sha256": "d8d055098b9fbde32ebcdfc53bee97a35bd82070b1819ad0265362280a568d41",
+   "size_mb": 269.0
+  },
+  {
+   "path": "graphs/GeneFeatures_Uniref50.csv",
+   "url": "https://zenodo.org/records/25097015/files/GeneFeatures_Uniref50.csv?download=1",
+   "sha256": "e08f588a2cd360bc56f699a129e0f359cf60c942b816d7b488a3372b591305c9",
+   "size_mb": 12.9
+  },
+  {
+   "path": "ontology/onto_dd_G1.tsv.gz",
+   "url": "https://zenodo.org/records/25097015/files/onto_dd_G1.tsv.gz?download=1",
+   "sha256": "f98659c4654e2ecdc65526ec057f3aa6216b1f02be0c0f454b84b47ce92498fc",
+   "size_mb": 0.0
+  },
+  {
+   "path": "ontology/onto_dd_G2.tsv.gz",
+   "url": "https://zenodo.org/records/25097015/files/onto_dd_G2.tsv.gz?download=1",
+   "sha256": "07b6f95aa13b0f076871c584b777b76616f728d4ad583fa0dca9813963f418cc",
+   "size_mb": 0.4
+  },
+  {
+   "path": "ontology/onto_dd_G3.tsv.gz",
+   "url": "https://zenodo.org/records/25097015/files/onto_dd_G3.tsv.gz?download=1",
+   "sha256": "1a460ac33e77a7b5faa98bf009eb6592a76417f66d7bb5add88084f1bf4de97c",
+   "size_mb": 1.1
+  },
+  {
+   "path": "ontology/onto_dd_G4.tsv.gz",
+   "url": "https://zenodo.org/records/25097015/files/onto_dd_G4.tsv.gz?download=1",
+   "sha256": "a723bc7dfc65e1ffc4d83c648284ecfa1f935fce3b621f7c14d3c3039a88e5d8",
+   "size_mb": 1.2
+  },
+  {
+   "path": "ontology/onto_dd_G5.tsv.gz",
+   "url": "https://zenodo.org/records/25097015/files/onto_dd_G5.tsv.gz?download=1",
+   "sha256": "9170b3321c25b1867ca0fcd2f38cc7453e3d01ba204581e01a37c0a11b1b0e27",
+   "size_mb": 0.6
+  },
+  {
+   "path": "ontology/onto_dd_G6.tsv.gz",
+   "url": "https://zenodo.org/records/25097015/files/onto_dd_G6.tsv.gz?download=1",
+   "sha256": "23d0f41e4010d9f328b642eba082014efc9d6dd13237bb1d939c60c4507b4461",
+   "size_mb": 0.6
+  },
+  {
+   "path": "temporal/gd_years.tsv",
+   "url": "https://zenodo.org/records/25097015/files/gd_years.tsv?download=1",
+   "sha256": "caa7214842967c51a19eefc43713493f6a7e591d31c3f355ed63010975b599a7",
+   "size_mb": 6.3
+  },
+  {
+   "path": "temporal/gg_years.tsv",
+   "url": "https://zenodo.org/records/25097015/files/gg_years.tsv?download=1",
+   "sha256": "22f042e934d4e3fd711bd5e62ff77665b2dadcb3467f7abef9327ec5fc2167ff",
+   "size_mb": 8.6
+  },
+  {
+   "path": "disease_names.tsv",
+   "url": "https://zenodo.org/records/25097015/files/disease_names.tsv?download=1",
+   "sha256": "11e27ff1e7af4ff065a931274edb4982f9113e15ea7b761a24896cc292243a5d",
+   "size_mb": 0.9
+  },
+  {
+   "path": "disgenet/AllGeneDiseaseLinkedData40.csv",
+   "url": "MANUAL",
+   "sha256": "c4610af8f137edb34a7c61c220f1f442fbf8fcbb2e33f22612f53fd2b0d76422",
+   "size_mb": 204.8,
+   "note": "DisGeNET v7.0 export (all gene-disease associations). Not redistributed: download it from https://www.disgenet.org (licence required) and place it at data/disgenet/AllGeneDiseaseLinkedData40.csv. Needed only for the prospective step and for rebuilding publication years."
+  }
+ ],
+ "zenodo_record": "https://zenodo.org/records/25097015",
+ "doi": "10.5281/zenodo.25097015"
+}

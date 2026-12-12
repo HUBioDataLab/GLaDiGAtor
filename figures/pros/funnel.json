@@ -1,0 +1,10 @@
+{
+ "all_unobserved_pairs": 300630091,
+ "ensemble_top": 300000,
+ "not_in_disgenet_any_score": 294536,
+ "no_ontology_near_duplicate": 195031,
+ "disease_concepts_only": 140755,
+ "no_locus_defined_subtype": 70378,
+ "one_per_gene_and_disease": 1900,
+ "literature_checked": 300
+}
