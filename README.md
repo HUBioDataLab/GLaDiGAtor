@@ -1,4 +1,4 @@
-# GLaDiGAtor
+# GLaDiGAtor: Graph Learning-based Disease–Gene Associator
 
 **G**raph **L**earning-b**a**sed **Di**sease–**G**ene **A**ssocia**tor** predicts gene–disease associations (GDAs) on a
 heterogeneous graph of genes, diseases, gene–disease associations (DisGeNET), protein–protein interactions (BioGRID)
