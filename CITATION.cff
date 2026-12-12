@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use GLaDiGAtor, please cite the article and the Zenodo data archive."
+title: "GLaDiGAtor"
+version: "2.0"
+license: MIT
+repository-code: "https://github.com/HUBioDataLab/GLaDiGAtor"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25097015
+    description: "Trained models and data (Zenodo)"
+authors:
+  - family-names: Kuzucu
+    given-names: Osman Onur
+    affiliation: "Hacettepe University"
+  - family-names: Doğan
+    given-names: Tunca
+    affiliation: "Hacettepe University"
+    orcid: "https://orcid.org/0000-0002-1298-9763"
+preferred-citation:
+  type: article
+  title: "Graph representation learning for predicting disease genes beyond the known association graph"
+  authors:
+    - family-names: Kuzucu
+      given-names: Osman Onur
+    - family-names: Doğan
+      given-names: Tunca
+  year: 2026
+  notes: "Manuscript submitted"

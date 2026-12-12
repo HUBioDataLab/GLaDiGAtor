@@ -17,7 +17,7 @@ PNAME = {'random': 'Random split', 'gene': 'Unseen genes', 'disease': 'Unseen di
 
 def nstyle():
     mpl.rcParams.update({
-        'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'Helvetica', 'DejaVu Sans'],
+        'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans'],
         'font.size': 6, 'axes.titlesize': 6.5, 'axes.labelsize': 6, 'xtick.labelsize': 5.5,
         'ytick.labelsize': 5.5, 'legend.fontsize': 5.5, 'axes.linewidth': 0.5,
         'xtick.major.width': 0.5, 'ytick.major.width': 0.5, 'xtick.major.size': 2, 'ytick.major.size': 2,
@@ -61,7 +61,7 @@ def fig2():
             if r == 0:
                 ax.set_title(v, color=PAL[v], fontweight='bold')
             ax.set_xticks(range(4))
-            ax.set_xticklabels(['Random', 'Unseen\ngene', 'Unseen\ndisease', 'Both\nunseen'])
+            ax.set_xticklabels(['Random\nsplit', 'Unseen\ngenes', 'Unseen\ndiseases', 'Both\nunseen'])
             ax.set_yticks(range(6))
             ax.set_yticklabels(GL)
         p0 = axes[r, -1].get_position()

@@ -233,8 +233,46 @@ data/                   graphs, ontology relations, publication years, disease n
 
 ## 8. Citation
 
-Kuzucu O.O., Dogan T. GLaDiGAtor: a graph learning framework for gene–disease association prediction. (2026).
+If you use GLaDiGAtor, its models or its data, please cite the article and the data archive:
 
-## License
+- Kuzucu, O. O. & Doğan, T. Graph representation learning for predicting disease genes beyond the known association
+  graph. Manuscript submitted (2026).
+- Kuzucu, O. O. & Doğan, T. GLaDiGAtor: trained models and data for leakage-controlled gene–disease association
+  prediction (version 2.0). Zenodo <https://doi.org/10.5281/zenodo.25097015> (2026).
 
-Code: MIT. DisGeNET-derived data are subject to the DisGeNET licence; BioGRID, MONDO, HPO and MeSH to their own terms.
+Please also cite the resources the data are built from (DisGeNET, BioGRID, MONDO, HPO, MeSH, ogbl-biokg, ProtTrans and
+BioBERT); see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+## 9. License
+
+### Source code: MIT License
+
+The source code in this repository is released under the MIT License; the full text is in [LICENSE](LICENSE).
+
+- **You may** use, copy, modify, merge, publish, distribute, sublicense and sell copies of the code, for academic or
+  commercial purposes, and permit others to whom the code is furnished to do so.
+- **You must** include the copyright notice and the permission notice of [LICENSE](LICENSE) in all copies or
+  substantial portions of the code.
+- **No warranty:** the software is provided "as is", without warranty of any kind, express or implied, including the
+  warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the authors or
+  copyright holders be liable for any claim, damages or other liability arising from, out of or in connection with the
+  software or its use.
+
+### Data and trained models: CC BY-NC-SA 4.0
+
+The MIT License does not cover data. The graphs, ontology relations, publication-year tables, disease names and trained
+models (in `data/` and at Zenodo) are derived from third-party resources, including DisGeNET v7.0, and are distributed
+under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence
+(<https://creativecommons.org/licenses/by-nc-sa/4.0/>). Users must also comply with the terms of each original resource,
+listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). The DisGeNET export used to build the graphs is not
+redistributed and must be obtained from DisGeNET.
+
+### Intended use
+
+GLaDiGAtor is a research tool. Its predictions are computational hypotheses and are not intended for clinical diagnosis
+or treatment decisions.
+
+### Contact
+
+Tunca Doğan, Biological Data Science Lab, Department of Computer Engineering, Hacettepe University, Ankara, Türkiye
+(tuncadogan@gmail.com).
