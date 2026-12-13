@@ -1,4 +1,4 @@
-"""Figure 3 / Fig. S4 — ablations as absolute AUROC on Graph 4 (DisGeNET score >= 0.05) and Graph 5 (curated).
+"""Figure 3 / Fig. S4 — ablations as absolute AUROC on the main graph (Graph 4, DisGeNET score >= 0.05) and Graph 5 (curated).
 usage: python fig3_abs.py GCN Fig3_ablations_abs.png   |   python fig3_abs.py GATv2 FigS4_ablations_GATv2.png
 input: ablations_abs_long.csv (G, backbone, config, split_mode, seed, test_auroc), tidy_all_runs.csv (graph-free reference)
 """
@@ -21,9 +21,9 @@ ROWS = [("full", "Full model", "#1b1b1b"),
         ("noPPI", "− PPI relation", "#2a8c82"), ("noOntoDD", "− ontology D–D relation", "#2a8c82"),
         ("ontoPermuted", "ontology D–D relation permuted", "#2a8c82"), ("noPPI_noDD", "− PPI and ontology D–D", "#2a8c82"),
         ("noColdSim", "− cold-start simulation", "#d1603d"), ("noSemDecoder", "− semantic score term", "#d1603d")]
-PROTS = [("random", "Random split"), ("gene", "Unseen genes"), ("disease", "Unseen diseases"), ("both", "Both unseen")]
-GRAPHS = [("G4", "Graph 4 (DisGeNET score ≥ 0.05; 375,609 associations)"), ("G5", "Graph 5 (curated; 78,097 associations)")]
-XMAX = {"random": 0.93, "gene": 0.74, "disease": 0.87, "both": 0.70}
+PROTS = [("gene", "Unseen genes"), ("disease", "Unseen diseases"), ("both", "Both unseen"), ("random", "Random split")]
+GRAPHS = [("G4", "Main graph (DisGeNET score ≥ 0.05; 375,609 associations)"), ("G5", "Graph 5 (curated; 78,097 associations)")]
+XMAX = {"random": 0.93, "gene": 0.74, "disease": 0.87, "both": 0.695}   # both < 0.70 so its last tick does not collide with the next panel
 
 fig = plt.figure(figsize=(183 * F.MM, 150 * F.MM))
 gs = fig.add_gridspec(2, 4, hspace=0.34, wspace=0.07, left=0.205, right=0.985, top=0.905, bottom=0.085)
@@ -78,4 +78,4 @@ h = [mpl.lines.Line2D([], [], color="0.1", lw=0.6, ls=(0, (3, 2)), label="full m
      mpl.patches.Patch(fc=mpl.colors.to_rgba("#2a8c82", 0.42), ec="#2a8c82", lw=0.5, label="graph relations"),
      mpl.patches.Patch(fc=mpl.colors.to_rgba("#d1603d", 0.42), ec="#d1603d", lw=0.5, label="training and decoder")]
 fig.legend(handles=h, loc="lower center", ncol=5, frameon=False, fontsize=5.6, bbox_to_anchor=(0.6, 0.0), handlelength=1.6)
-fig.savefig(OUT, dpi=450)
+fig.savefig(OUT, dpi=450); fig.savefig(OUT.replace(".png", ".pdf"))

@@ -41,7 +41,7 @@ ALLr = pd.read_csv('tidy_all_runs.csv')
 
 MS = ['SRMA', 'SRGA', 'GATv2', 'GCN', 'Graph-free', 'HOGCN', 'SkipGNN']
 fig, axes = plt.subplots(4, 6, figsize=(183*MM, 150*MM), sharey='row')
-for r, mo in enumerate(['random', 'gene', 'disease', 'both']):
+for r, mo in enumerate(['gene', 'disease', 'both', 'random']):
     for c_, G in enumerate(['G1', 'G2', 'G3', 'G4', 'G5', 'G6']):
         ax = axes[r, c_]
         data = [ALLr[(ALLr.graph == G) & (ALLr.split_mode == mo) & (ALLr.model == m)].test_auroc.values for m in MS]
@@ -50,9 +50,11 @@ for r, mo in enumerate(['random', 'gene', 'disease', 'both']):
         ax.set_xticklabels(MS if r == 3 else [], rotation=60, ha='right', rotation_mode='anchor')
         ax.tick_params(axis='x', length=0)
         if r == 0:
-            ax.set_title(f"Graph {G[1]}", loc='center')
+            ax.set_title(f"Graph {G[1]}" + (" (main)" if G == 'G4' else ""), loc='center')
         if c_ == 0:
             ax.set_ylabel(f"{PNAME[mo]}\nTest AUROC")
     axes[r, 0].set_ylim(0.45, max(ALLr[(ALLr.split_mode == mo) & ALLr.model.isin(MS)].groupby(['graph', 'model']).test_auroc.max()) + 0.03)
 fig.tight_layout(h_pad=0.6, w_pad=0.3)
-fig.savefig("figs/FigS2_all_graphs_auroc.png", dpi=600)
+for _ax in fig.axes:   # light dashed background gridlines at the y ticks
+    _ax.set_axisbelow(True); _ax.grid(axis='y', ls=(0, (3, 2)), lw=0.4, color='#8c8c8c', alpha=0.45)
+fig.savefig("figs/FigS2_all_graphs_auroc.png", dpi=600); fig.savefig("figs/FigS2_all_graphs_auroc.pdf")

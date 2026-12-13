@@ -32,9 +32,9 @@ def letter(ax, s, x=-0.16, y=1.04):
 nstyle()
 
 CG = pd.read_csv("crossgraph_variants.csv")
-P4 = ['random', 'gene', 'disease', 'both']
+P4 = ['gene', 'disease', 'both', 'random']
 GR = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6']
-GL = ['G1 (0.9k)', 'G2 (10k)', 'G3 (335k)', 'G4 (376k)', 'G5 (78k, curated)', 'G6 (71k, OGB)']
+GL = ['G1 (0.9k)', 'G2 (10k)', 'G3 (335k)', 'G4, main (376k)', 'G5 (78k, curated)', 'G6 (71k, OGB)']
 
 
 def fig2():
@@ -61,7 +61,7 @@ def fig2():
             if r == 0:
                 ax.set_title(v, color=PAL[v], fontweight='bold')
             ax.set_xticks(range(4))
-            ax.set_xticklabels(['Random\nsplit', 'Unseen\ngenes', 'Unseen\ndiseases', 'Both\nunseen'])
+            ax.set_xticklabels(['Unseen\ngenes', 'Unseen\ndiseases', 'Both\nunseen', 'Random\nsplit'])
             ax.set_yticks(range(6))
             ax.set_yticklabels(GL)
         p0 = axes[r, -1].get_position()

@@ -72,7 +72,7 @@ fa = [(a[(a['rank'] >= lo) & (a['rank'] <= hi)].pubmed_hits > 0).mean() for lo, 
 fv = [(a[(a['rank'] >= lo) & (a['rank'] <= hi)].status.str.startswith('Supported')).mean() for lo, hi in bins]
 ax.bar(xb - 0.19, np.array(fa) * 100, 0.38, color='#c8553d', lw=0, label='PubMed co-mention')
 ax.bar(xb + 0.19, np.array(fv) * 100, 0.38, color='#2a8c82', lw=0, label='Verified support')
-ax.axhline((b.pubmed_hits > 0).mean() * 100, color='#9e9e9e', lw=0.6, ls='--', label='Random pairs, PubMed')
+ax.axhline((b.pubmed_hits > 0).mean() * 100, color='#5b2c83', lw=0.9, ls='--', label='Random pairs, PubMed', zorder=3)   # dark purple: distinct from the grey gridlines
 ax.set_xticks(xb); ax.set_xticklabels(['1–50', '51–\n100', '101–\n200', '201–\n300']); ax.set_xlabel('Ensemble rank')
 ax.set_ylabel('Pairs (%)'); ax.tick_params(axis='x', length=0); ax.set_ylim(0, 48)
 ax.legend(loc='upper right', fontsize=4.8, handlelength=1.3); ax.set_title('Evidence by rank', loc='left'); F.letter(ax, 'c', x=-0.3)
@@ -100,4 +100,6 @@ for i, r in enumerate(TOP30.itertuples()):
     hw = '–' if r.status == 'No co-mention' else str(r.how_reported)
     ax.text(106, yy, hw if len(hw) <= 78 else hw[:77] + '…', fontsize=4.8, va='center', color='#333')
 ax.plot([-34, 182], [96.8 - 30 * rh, 96.8 - 30 * rh], color='#333', lw=0.5, clip_on=False)
+for _ax, _axis in zip(fig.axes[:3], ['x', 'y', 'y']):   # light dashed background gridlines: vertical in a, horizontal in b, c
+    _ax.set_axisbelow(True); _ax.grid(axis=_axis, ls=(0, (3, 2)), lw=0.4, color='#8c8c8c', alpha=0.45)
 fig.savefig("figs/Fig5_prospective.png", dpi=600); fig.savefig("figs/Fig5_prospective.pdf"); plt.close(fig)

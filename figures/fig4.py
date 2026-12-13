@@ -124,14 +124,14 @@ gs = fig.add_gridspec(2, 6, height_ratios=[1, 1], hspace=0.75, wspace=1.25,
                       left=0.085, right=0.99, top=0.88, bottom=0.1)
 
 ax = fig.add_subplot(gs[0, 0:3])
-grouped(ax, 'random', 'Random split: by gene support', 'a')
+grouped(ax, 'disease', 'Unseen diseases: by gene support', 'a')
 ax.texts[-1].set_x(-0.13)
 h, l = ax.get_legend_handles_labels()
 fig.legend(h, l, ncol=5, loc='upper center', bbox_to_anchor=(0.5, 0.995),
            fontsize=5.5, handlelength=1, columnspacing=1.2)
 
 ax = fig.add_subplot(gs[0, 3:6])
-grouped(ax, 'disease', 'Unseen diseases: by gene support', 'b')
+grouped(ax, 'random', 'Random split: by gene support', 'b')
 ax.texts[-1].set_x(-0.13)
 
 ax = fig.add_subplot(gs[1, 0:2])
@@ -184,9 +184,11 @@ ax.errorbar(range(5), med, yerr=[med - q1, q3 - med],
 ax.set_xticks(range(5))
 ax.set_xticklabels(RM, rotation=40, ha='right', rotation_mode='anchor')
 ax.tick_params(axis='x', length=0)
-ax.set_ylabel('Training time per run (min)\nGraph 4, median (IQR)')
+ax.set_ylabel('Training time per run (min)\nmedian (IQR)')
 ax.set_title('Computational cost', loc='left')
 F.letter(ax, 'e', x=-0.42, y=1.05)
 
-fig.savefig("figs/Fig4_variant_analyses.png", dpi=600)
+for _ax in fig.axes:   # light dashed background gridlines at the y ticks
+    _ax.set_axisbelow(True); _ax.grid(axis='y', ls=(0, (3, 2)), lw=0.4, color='#8c8c8c', alpha=0.45)
+fig.savefig("figs/Fig4_variant_analyses.png", dpi=600); fig.savefig("figs/Fig4_variant_analyses.pdf")
 plt.close(fig)
