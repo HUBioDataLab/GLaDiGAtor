@@ -18,9 +18,9 @@ nstyle()
 
 ts_all = pd.read_csv("temporal_G4_summary.csv").set_index('name')
 
-conds = [('T_h7.7', 'GCN (main analysis)', '#3b6ea8'),
-         ('T_h7.7_noOntoDD', 'GCN − ontology relation', '#8fb0d6'),
-         ('T_h7.7_undatedTrain', 'GCN + undated associations', '#1f3f66'),
+conds = [('T_h7.7', 'GLaDiGAtor-GCN (main analysis)', '#3b6ea8'),
+         ('T_h7.7_noOntoDD', 'GLaDiGAtor-GCN − ontology relation', '#8fb0d6'),
+         ('T_h7.7_undatedTrain', 'GLaDiGAtor-GCN + undated associations', '#1f3f66'),
          ('T_h1', 'Graph-free (main analysis)', '#9e9e9e'),
          ('T_h1_undatedTrain', 'Graph-free + undated associations', '#5e5e5e')]
 cols = [('test_auroc', 'Overall'),
@@ -29,7 +29,7 @@ cols = [('test_auroc', 'Overall'),
         ('seen_gene_unseen_disease_auroc', 'Unseen diseases'),
         ('unseen_gene_unseen_disease_auroc', 'Both unseen')]
 
-fig, ax = plt.subplots(figsize=(150 * MM, 62 * MM))
+fig, ax = plt.subplots(figsize=(160 * MM, 72 * MM))
 w = 0.16
 for i, (n, lab, c) in enumerate(conds):
     mu = [float(ts_all.loc[n, cc].split('±')[0]) for cc, _ in cols]
@@ -37,13 +37,15 @@ for i, (n, lab, c) in enumerate(conds):
     x = np.arange(len(cols)) + (i - 2) * w
     ax.bar(x, np.array(mu) - 0.5, bottom=0.5, width=w * 0.92, color=c, lw=0, label=lab)
     ax.errorbar(x, mu, yerr=sd, fmt='none', ecolor='#222', elinewidth=0.4, capsize=0.7, capthick=0.4)
+    for xi, m_, s_ in zip(x, mu, sd):   # mean value at the top of each bar
+        ax.text(xi, m_ + s_ + 0.003, f"{m_:.3f}".lstrip('0'), rotation=90, ha='center', va='bottom', fontsize=4.2)
 ax.axhline(0.5, color='#444', lw=0.5)
-ax.set_ylim(0.5, 0.71)
+ax.set_ylim(0.5, 0.75)
 ax.set_xticks(range(len(cols)))
 ax.set_xticklabels([c[1] for c in cols])
 ax.tick_params(axis='x', length=0)
 ax.set_ylabel('Test AUROC (2017–2019)')
-ax.legend(ncol=3, fontsize=5, loc='upper right', handlelength=1)
+ax.legend(ncol=3, fontsize=5, loc='upper right', handlelength=1, columnspacing=1.0)
 ax.set_title('Time-based split: sensitivity to the ontology relation and to undated associations (main graph)', loc='left')
 fig.tight_layout()
 ax.set_axisbelow(True); ax.grid(axis='y', ls=(0, (3, 2)), lw=0.4, color='#8c8c8c', alpha=0.45)   # light dashed background gridlines
