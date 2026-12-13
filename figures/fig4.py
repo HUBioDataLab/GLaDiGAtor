@@ -44,6 +44,8 @@ h1s = h1s[h1s.split_mode == 'disease']
 BINS = ['0-0', '1-2', '3-10', '>=11']
 BL = ['0', '1–2', '3–10', '≥11']
 V5 = ['Graph-free', 'GCN', 'GATv2', 'SRMA', 'SRGA']
+DISP = {m: 'GLaDiGAtor-' + m for m in ['GCN', 'GATv2', 'SRMA', 'SRGA']}   # our models, labelled as in the main text
+TOPS = []
 
 oc = ALL[ALL.split_mode == 'disease'][['graph', 'model', 'seed', 'auroc_dis_with_dd',
                                        'auroc_dis_without_dd', 'n_pairs_dis_without_dd',
@@ -69,9 +71,12 @@ def grouped(ax, prot, title, lt):
             sd.append(v.std(ddof=1))
             xs.append(bi + (mi - 2) * wd)
         ax.bar(xs, np.array(mu) - 0.5, bottom=0.5, width=wd * 0.92,
-               color=F.PAL[m], lw=0, label=m, zorder=2)
+               color=F.PAL[m], lw=0, label=DISP.get(m, m), zorder=2)
         ax.errorbar(xs, mu, yerr=sd, fmt='none', ecolor='#222222',
                     elinewidth=0.45, capsize=0.8, capthick=0.45, zorder=3)
+        for x_, m_, s_ in zip(xs, mu, sd):   # mean value at the top of each bar
+            ax.text(x_, m_ + s_ + 0.006, f"{m_:.3f}".lstrip('0'), rotation=90, ha='center', va='bottom', fontsize=4.2)
+        TOPS.append(max(np.array(mu) + np.array(sd)))
     ns = [int(DGS[(DGS.protocol == prot) & (DGS.stratum == f'gene_gd_{b}')].n.mean())
           if len(DGS[(DGS.protocol == prot) & (DGS.stratum == f'gene_gd_{b}')]) else 0
           for b in BINS]
@@ -83,9 +88,8 @@ def grouped(ax, prot, title, lt):
     ax.set_xlabel("Gene's training associations")
     ax.set_ylabel('Test AUROC')
     ax.set_title(title, loc='left')
-    lo = 0.5
-    hi = DGS[(DGS.protocol == prot) & DGS.stratum.str.startswith('gene_gd')].auroc.max()
-    ax.set_ylim(lo, hi + 0.02)
+    ax.set_ylim(0.5, max(TOPS) + 0.065)   # headroom for the value labels
+    TOPS.clear()
     fixticks(ax, 5)
     F.letter(ax, lt, x=-0.2, y=1.05)
 
@@ -119,9 +123,9 @@ for mi, m in enumerate(['SRMA', 'SRGA', 'GATv2']):
         top_ = d.mean() + d.std(ddof=1)
         ymax = max(ymax, top_)
 
-fig = plt.figure(figsize=(183 * F.MM, 122 * F.MM))
+fig = plt.figure(figsize=(183 * F.MM, 130 * F.MM))
 gs = fig.add_gridspec(2, 6, height_ratios=[1, 1], hspace=0.75, wspace=1.25,
-                      left=0.085, right=0.99, top=0.88, bottom=0.1)
+                      left=0.085, right=0.99, top=0.885, bottom=0.135)
 
 ax = fig.add_subplot(gs[0, 0:3])
 grouped(ax, 'disease', 'Unseen diseases: by gene support', 'a')
@@ -134,6 +138,10 @@ ax = fig.add_subplot(gs[0, 3:6])
 grouped(ax, 'random', 'Random split: by gene support', 'b')
 ax.texts[-1].set_x(-0.13)
 
+def vlabel(ax, x, top, txt, pad=0.002):   # value at the top of a bar (above zero for negative bars, as the axis starts at 0)
+    ax.text(x, max(top, 0) + pad, txt, rotation=90, ha='center', va='bottom', fontsize=4.2)
+
+
 ax = fig.add_subplot(gs[1, 0:2])
 for mi, m in enumerate(['SRMA', 'SRGA', 'GATv2']):
     for bi, b in enumerate(BINS):
@@ -142,32 +150,30 @@ for mi, m in enumerate(['SRMA', 'SRGA', 'GATv2']):
         d = x_ - y_
         xx = bi + (mi - 1) * wd
         ax.bar(xx, d.mean(), width=wd * 0.9, color=F.PAL[m], lw=0,
-               label=m if bi == 0 else None)
+               label=DISP[m] if bi == 0 else None)
         ax.errorbar(xx, d.mean(), yerr=d.std(ddof=1), fmt='none',
                     ecolor='#222222', elinewidth=0.45, capsize=0.8, capthick=0.45)
-        top_ = d.mean() + d.std(ddof=1)
-        if stats.ttest_rel(x_, y_).pvalue < 0.05:
-            ax.text(xx, top_ + 0.002, '*', ha='center', fontsize=6)
-ax.set_ylim(-0.02, ymax + 0.012)
+        star = '*' if stats.ttest_rel(x_, y_).pvalue < 0.05 else ''
+        vlabel(ax, xx, d.mean() + d.std(ddof=1), f"{d.mean():+.3f}".replace('0.', '.', 1).replace('-', '−') + star)
+ax.set_ylim(0, ymax + 0.04)   # axis starts at 0
 ax.axhline(0, color='#444444', lw=0.5)
 ax.set_xticks(range(4))
 ax.set_xticklabels(BL)
 ax.tick_params(axis='x', length=0)
 ax.set_xlabel("Gene's training associations")
-ax.set_ylabel('Δ AUROC vs GCN (random split)')
-ax.set_title('Gain over GCN is\nconfined to sparse genes', loc='left')
+ax.set_ylabel('Δ AUROC vs GLaDiGAtor-GCN\n(random split)')
+ax.set_title('Gain over GLaDiGAtor-GCN is\nconfined to sparse genes', loc='left')
 ax.legend(fontsize=5, loc='upper right', handlelength=1)
-F.letter(ax, 'c', x=-0.36, y=1.05)
+F.letter(ax, 'c', x=-0.3, y=1.05)
 
 ax = fig.add_subplot(gs[1, 2:4])
-ax.bar(xg - 0.18, s_[('w', 'mean')], 0.36, color='#3d5a6c', lw=0,
-       label='Disease has ontology edge')
-ax.errorbar(xg - 0.18, s_[('w', 'mean')], yerr=s_[('w', 'std')],
-            fmt='none', ecolor='#222', elinewidth=0.45, capsize=0.8)
-ax.bar(xg + 0.18, s_[('wo', 'mean')], 0.36, color='#a9bcc8', lw=0,
-       label='No ontology edge')
-ax.errorbar(xg + 0.18, s_[('wo', 'mean')], yerr=s_[('wo', 'std')],
-            fmt='none', ecolor='#222', elinewidth=0.45, capsize=0.8)
+for off, key, col, lab in [(-0.18, 'w', '#3d5a6c', 'Disease has ontology edge'), (0.18, 'wo', '#a9bcc8', 'No ontology edge')]:
+    mu_, sd_ = s_[(key, 'mean')].values, s_[(key, 'std')].values
+    ax.bar(xg + off, mu_, 0.36, color=col, lw=0, label=lab)
+    ax.errorbar(xg + off, mu_, yerr=sd_, fmt='none', ecolor='#222', elinewidth=0.45, capsize=0.8)
+    for x_, m_, e_ in zip(xg + off, mu_, sd_):
+        vlabel(ax, x_, m_ + e_, f"{m_:+.3f}".replace('0.', '.', 1).replace('-', '−'), pad=0.008)
+ax.set_ylim(0, float(np.nanmax(s_[('w', 'mean')] + s_[('w', 'std')])) + 0.05)   # axis starts at 0
 ax.axhline(0, color='#444444', lw=0.5)
 ax.set_xticks(xg)
 ax.set_xticklabels([f"G{g[1]}" for g in GG])
@@ -181,8 +187,11 @@ ax = fig.add_subplot(gs[1, 4:6])
 ax.bar(range(5), med, color=[F.PAL[m] for m in RM], lw=0, width=0.65)
 ax.errorbar(range(5), med, yerr=[med - q1, q3 - med],
             fmt='none', ecolor='#222', elinewidth=0.45, capsize=0.8)
+for x_, m_, t_ in zip(range(5), med.values, q3.values):
+    ax.text(x_, t_ + 0.06, f"{m_:.1f}", ha='center', va='bottom', fontsize=4.6)
+ax.set_ylim(0, float(q3.max()) + 0.5)
 ax.set_xticks(range(5))
-ax.set_xticklabels(RM, rotation=40, ha='right', rotation_mode='anchor')
+ax.set_xticklabels([DISP.get(m, m) for m in RM], rotation=40, ha='right', rotation_mode='anchor')
 ax.tick_params(axis='x', length=0)
 ax.set_ylabel('Training time per run (min)\nmedian (IQR)')
 ax.set_title('Computational cost', loc='left')
